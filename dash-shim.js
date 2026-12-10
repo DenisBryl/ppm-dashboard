@@ -1,5 +1,5 @@
 (function () {
-  var IDS = ["baza", "faktory", "kriterii", "kurs", "lageri", "obnovleniya", "orgresh", "otchet", "ozhidaniya", "pary", "piloty", "potoki", "put", "razbory", "roli", "signaly", "temy"];
+  var IDS = ["baza", "faktory", "istochniki", "istoriya", "kriterii", "kurs", "lageri", "obnovleniya", "orgresh", "otchet", "ozhidaniya", "pary", "piloty", "potoki", "put", "razbory", "roli", "signaly", "temy"];
   var DATA = {}, draws = {}, od = null;
   window.dash = {
     colors: ['#86a6e0', '#d39a5a'],

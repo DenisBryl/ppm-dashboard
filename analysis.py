@@ -747,6 +747,14 @@ for x in PUT:
 
 META = lambda inp: [{'label': 'analysis.py', 'value': CODE, 'type': 'code', 'lang': 'python'}, {'label': 'Вход', 'value': inp}]
 INP = 'content.json, демо-данные прототипа: 108 анкет студентов, 5 анкет преподавателей, данные 5 потоков'
+# сводная строка Р1 для блока "Итог по пяти решениям" на первой вкладке
+_sup = [x['Объект'] for x in r1i if x['Ветка'] == 'bad']
+_r1k = {'Ключ': 'r1-kurs-Итог', 'Решение': 'Р1', 'Объект': 'Курс', 'Поток': '', 'Шаг': 'Итог',
+        'На данных': f"Повод для разбора у {KURS[0]['С поводом']} из {len(r1i)}.", 'Ветка': 'info',
+        'Вывод': f"Продлеваем {KURS[0]['Продлевать']} из {len(r1i)}. " + (f"План поддержки: {', '.join(_sup)}. " if _sup else '') + "Непродлений нет. По каждому преподавателю таблица ниже.", 'Путь': ''}
+_i = next(i for i, x in enumerate(PUT) if x['Объект'] == 'Курс' and x['Шаг'] == 'Итог')
+PUT.insert(_i, _r1k)
+
 for name, rows in [('potoki', P), ('kriterii', K), ('lageri', L), ('temy', TM), ('kurs', KURS), ('put', PUT),
                    ('piloty', PIL), ('obnovleniya', UPD), ('otchet', OT), ('signaly', SIGNALS), ('orgresh', ORG), ('faktory', DR), ('razbory', KR), ('roli', RO), ('ozhidaniya', OZ), ('pary', PA), ('baza', BA)]:
     json.dump({'rows': rows, 'meta': META(INP)}, open(f'{OUT}/{name}.json', 'w', encoding='utf-8'), ensure_ascii=False)

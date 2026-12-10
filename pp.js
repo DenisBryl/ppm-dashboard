@@ -277,7 +277,7 @@
     let rows = r.data;
     if (t.dataset.filter) {
       const conds = t.dataset.filter.split('&').map((c) => c.split('='));
-      rows = rows.filter((d) => conds.every(([k, v]) => String(d[k]) === v));
+      rows = rows.filter((d) => conds.every(([k, v]) => (k.endsWith('!') ? String(d[k.slice(0, -1)]) !== v : String(d[k]) === v)));
     }
     const pot = ths.some((c) => /^th\d$/.test(c.rule)) ? (get('potoki').status === 'ok' ? get('potoki').data : null) : null;
     tb.replaceChildren(...rows.map((d) => {

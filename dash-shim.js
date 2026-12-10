@@ -2,7 +2,7 @@
   var IDS = ["baza", "faktory", "kriterii", "kurs", "lageri", "obnovleniya", "orgresh", "otchet", "ozhidaniya", "pary", "piloty", "potoki", "put", "razbory", "roli", "signaly", "temy"];
   var DATA = {}, draws = {}, od = null;
   window.dash = {
-    colors: ['#4a77c9', '#c9822e'],
+    colors: ['#86a6e0', '#d39a5a'],
     data: function (id) { return DATA[id] ? { status: 'ok', data: DATA[id] } : { status: 'loading', data: [] }; },
     draw: function (n, fn) {
       if (fn) { draws[n] = fn; return; }
@@ -21,6 +21,7 @@
     document.addEventListener('click', function (e) {
       if (e.target.closest('.pp-tab, .dec-b')) setTimeout(all, 0);
     });
+    document.addEventListener('toggle', function (e) { if (e.target && e.target.tagName === 'DETAILS') setTimeout(all, 0); }, true);
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(all, 150); });
   };
 })();

@@ -2,7 +2,7 @@
   var IDS = ["baza", "faktory", "istochniki", "istoriya", "kriterii", "kurs", "lageri", "obnovleniya", "orgresh", "otchet", "ozhidaniya", "pary", "piloty", "potoki", "put", "razbory", "roli", "signaly", "temy"];
   var DATA = {}, draws = {}, od = null;
   window.dash = {
-    colors: ['#86a6e0', '#d39a5a'],
+    get colors() { return document.documentElement.dataset.theme === 'light' ? ['#2a44c0', '#a8742b'] : ['#8b9df0', '#d2a45e']; },
     data: function (id) { return DATA[id] ? { status: 'ok', data: DATA[id] } : { status: 'loading', data: [] }; },
     draw: function (n, fn) {
       if (fn) { draws[n] = fn; return; }
@@ -15,6 +15,7 @@
     setLink: function (id) { history.replaceState(null, '', '#' + id); }
   };
   function all() { if (od) od(); Object.keys(draws).forEach(function (n) { dash.draw(n); }); }
+  window.ppRedraw = all;
   window.ppStart = function () {
     Promise.all(IDS.map(function (id) { return fetch('data/' + id + '.json').then(function (r) { return r.json(); }).then(function (d) { DATA[id] = d; }); }))
       .then(all).then(function () { if (document.fonts && document.fonts.ready) document.fonts.ready.then(all); });
